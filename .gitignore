@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.DS_Store
+
+# Virtual environment
+venv/
+
+# Videos
+*.mp4
+
+# IDE settings
+.vscode/
+.idea/
