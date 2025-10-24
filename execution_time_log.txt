@@ -1,0 +1,2 @@
+# execution_time_log.txt
+# Format: TIMESTAMP \t input:... \t output:... \t frames:... \t elapsed:...s2025-10-24 09:29:59	input:jumbled_video.mp4	output:output.mp4	frames:300	elapsed:15.03s
