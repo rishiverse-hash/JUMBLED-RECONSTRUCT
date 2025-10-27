@@ -1,38 +1,36 @@
-# Algorithm Explanation — Jumbled Frames Reconstruction
+# How AI Can Unscramble a Messed-Up Video
+Have you ever seen a video where all the frames are mixed up, playing out of order? Imagine trying to fix that mess and put every frame back where it belongs — so the clip looks just like it did originally. That’s exactly what this AI solution does: it takes a scrambled video and puts the pieces back together, like solving a really tricky puzzle.
+
+### The Big Idea
+When you watch a normal video, each shot flows smoothly because every frame is almost the same as the one right before it. If two frames look very similar, there’s a good chance they were next to each other in the original video.
+
+But just comparing colors or shapes isn’t enough. Instead, this method uses a smart AI tool (called ResNet-50) that’s really good at understanding what’s actually happening in pictures — like recognizing objects, textures, and lighting. For each frame, it creates a long list of numbers that act like its “signature,” capturing what’s in the scene.
+
+### How the Algorithm Works
+1. **Pull out the frames:**  
+   First, the video gets split into all of its separate frames.
+
+2. **Describe each frame:**  
+   Each picture is run through the AI model, which gives a unique description of what it sees (way smarter than just looking at colors or pixels).
+
+3. **Spot the similarities:**  
+   The computer checks how closely each pair of frames matches, looking for those with the most in common.
+
+4. **Piece it together:**  
+   Starting with the pair of frames that look most alike, the algorithm builds the video back up by always adding the next most similar frame to either end of the sequence. It keeps going until all the frames are in order.
+
+5. **Make a new video:**  
+   At the end, the frames are stitched back together and saved as a smooth, continuous video again.
 
 
-**Goal**: Given a 5-second single-shot video whose frames have been randomly shuffled, reconstruct the original temporal order.
+### Why It’s So Effective
+This approach works because it looks past “surface” details and focuses on the true content of each frame. The AI model is already very good at seeing patterns the way humans do, so it can put things in the right order even if the lighting changes or there are small differences between frames. No extra training is needed — it just uses what the AI already knows.
 
+### How Fast Is It?
+On a computer, this could vary depending on the specs, but however typically for 300 frames, it shuold take less than a few minutes and however still depends on the graphic power of your system. This will be logged into the execution_time_log.txt.
 
-**Approach (overview)**
-1. Extract all frames from the jumbled video.
-2. Use a pretrained convolutional neural network (ResNet50) to compute a compact feature vector
-for each frame. These features capture both texture and semantic content and are robust
-to slight changes in lighting.
-3. Compute pairwise cosine similarities between feature vectors. High similarity indicates
-two frames are likely to be temporally adjacent.
-4. Recover a sequence by solving an approximate maximum-weight Hamiltonian path problem via
-a greedy chaining heuristic: start from the most similar pair and iteratively attach the
-best-matching unused frame to either end.
-
-
-**Why this method?**
-- Deep features (from ImageNet-pretrained models) are highly discriminative and generalize
-well for natural video frames without requiring training on the target video.
-- The chaining heuristic is computationally efficient (O(n^2) memory/time for similarity
-computation, and O(n^2) worst-case for ordering) and works well for single-shot continuous
-scenes where adjacent frames share high visual continuity.
-t
-**Design considerations**
-- **Accuracy**: Using ResNet50 features increases robustness versus simple color histograms.
-- **Speed**: Feature extraction is the expensive step; it benefits from GPU/MPS. The similarity
-step is matrix multiplication (fast in NumPy).
-- **Parallelism**: Feature extraction is batched and benefits from device parallelism. The rest
-of the pipeline is vectorized.
-
-
-**Limitations and extensions**
-- For repeating textures or long static intervals, similarity alone can confuse order. A remedy
-is to incorporate optical flow, timestamps (if available), or learn a temporal ordering model.
-- For stronger guarantees, the ordering may be refined using global optimization (TSP solvers)
-or by combining similarity with motion cues.
+### Basic Summary
+- Uses a powerful image-recognizing AI to “describe” each frame
+- Looks for frames that “feel” closest together
+- Puts everything back in order for smooth playback
+- Doesn’t need any custom training or fancy setup — it just works out of the box
